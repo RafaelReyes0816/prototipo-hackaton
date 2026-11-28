@@ -1,0 +1,21 @@
+# Dependencias y builds
+node_modules/
+frontend/node_modules/
+frontend/dist/
+frontend/dist-ssr/
+
+# Entornos y secretos
+.env
+.env.*
+!.env.example
+
+# Archivos temporales y plataformas
+*.local
+.vercel
+.firebase
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc
+.venv/
+venv/
