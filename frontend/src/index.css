@@ -1,0 +1,378 @@
+@import "tailwindcss";
+
+:root {
+  /* Paleta estricta VelayRust — Rojo Expedición (SIN DEGRADADOS DECORATIVOS) */
+  --vr-ink: #191919;
+  --vr-accent: #C8102E;
+  --vr-sand: #EAE5DC;
+  --vr-warm: #F7F5F0;
+  --vr-white: #FFFFFF;
+
+  /* Colores semánticos exclusivos para disponibilidad / advertencias / confirmaciones */
+  --vr-sem-ok: #1E6B45;
+  --vr-sem-warn: #A85B00;
+  --vr-sem-err: #C8102E;
+
+  /* Tipografías oficiales */
+  --vr-font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --vr-font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    background-color: var(--vr-warm);
+    color: var(--vr-ink);
+    font-family: var(--vr-font-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--vr-warm);
+    color: var(--vr-ink);
+    line-height: 1.5;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display {
+    font-family: var(--vr-font-display);
+    letter-spacing: -0.025em;
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font-family: var(--vr-font-body);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--vr-accent);
+    outline-offset: 2px;
+  }
+}
+
+/* ============================================================================
+   MIRROR GLASS SIGNATURE — VIDRIO ÓPTICO PULIDO REFLECTANTE
+   Sin degradados decorativos: espesor aparente, contornos dobles biselados,
+   reflejos especulares blancos localizados, refracción óptica y sombras de contacto.
+   ============================================================================ */
+
+.glass-mirror-light {
+  position: relative;
+  background-color: rgba(255, 255, 255, 0.36);
+  backdrop-filter: blur(18px) saturate(155%) contrast(108%) brightness(1.04);
+  -webkit-backdrop-filter: blur(18px) saturate(155%) contrast(108%) brightness(1.04);
+  border: 1px solid rgba(255, 255, 255, 0.82);
+  box-shadow:
+    inset 0 2px 0 0 rgba(255, 255, 255, 0.96),
+    inset 1.5px 0 0 0 rgba(255, 255, 255, 0.72),
+    inset -1px 0 0 0 rgba(255, 255, 255, 0.38),
+    inset 0 -1.5px 0 0 rgba(25, 25, 25, 0.2),
+    0 0 0 1px rgba(25, 25, 25, 0.14),
+    0 20px 44px -12px rgba(25, 25, 25, 0.26),
+    0 4px 12px rgba(25, 25, 25, 0.1);
+}
+
+.glass-mirror-light::before {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  border-radius: inherit;
+  border: 1px solid rgba(255, 255, 255, 0.44);
+  pointer-events: none;
+}
+
+.glass-mirror-light::after {
+  content: '';
+  position: absolute;
+  top: 1px;
+  left: 8%;
+  right: 48%;
+  height: 2px;
+  border-radius: 999px;
+  background-color: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.9);
+  pointer-events: none;
+}
+
+/* Variante cristal claro sobre papel cálido (#F7F5F0) */
+.glass-mirror-paper {
+  position: relative;
+  background-color: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(20px) saturate(145%) contrast(104%);
+  -webkit-backdrop-filter: blur(20px) saturate(145%) contrast(104%);
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  box-shadow:
+    inset 0 2px 0 0 rgba(255, 255, 255, 1),
+    inset 1.5px 0 0 0 rgba(255, 255, 255, 0.8),
+    inset 0 -1.5px 0 0 rgba(25, 25, 25, 0.14),
+    0 0 0 1px rgba(25, 25, 25, 0.11),
+    0 16px 36px -10px rgba(25, 25, 25, 0.14),
+    0 2px 6px rgba(25, 25, 25, 0.06);
+}
+
+.glass-mirror-paper::before {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  border-radius: inherit;
+  border: 1px solid rgba(25, 25, 25, 0.06);
+  pointer-events: none;
+}
+
+.glass-mirror-paper::after {
+  content: '';
+  position: absolute;
+  top: 1px;
+  left: 6%;
+  right: 54%;
+  height: 2px;
+  border-radius: 999px;
+  background-color: rgba(255, 255, 255, 1);
+  box-shadow: 0 0 6px rgba(255, 255, 255, 0.95);
+  pointer-events: none;
+}
+
+/* Variante cristal ahumado negro carbón (#191919) */
+.glass-mirror-smoked {
+  position: relative;
+  background-color: rgba(25, 25, 25, 0.62);
+  backdrop-filter: blur(22px) saturate(150%) contrast(112%);
+  -webkit-backdrop-filter: blur(22px) saturate(150%) contrast(112%);
+  border: 1px solid rgba(255, 255, 255, 0.42);
+  box-shadow:
+    inset 0 1.5px 0 0 rgba(255, 255, 255, 0.62),
+    inset 1px 0 0 0 rgba(255, 255, 255, 0.34),
+    inset -1px 0 0 0 rgba(255, 255, 255, 0.14),
+    inset 0 -1.5px 0 0 rgba(0, 0, 0, 0.55),
+    0 0 0 1px rgba(25, 25, 25, 0.55),
+    0 24px 52px -12px rgba(25, 25, 25, 0.48),
+    0 4px 12px rgba(25, 25, 25, 0.25);
+}
+
+.glass-mirror-smoked::before {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  border-radius: inherit;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  pointer-events: none;
+}
+
+.glass-mirror-smoked::after {
+  content: '';
+  position: absolute;
+  top: 1px;
+  left: 10%;
+  right: 52%;
+  height: 2px;
+  border-radius: 999px;
+  background-color: rgba(255, 255, 255, 0.85);
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.6);
+  pointer-events: none;
+}
+
+/* Variante cristal rojo expedición (#C8102E) para CTAs y selección activa */
+.glass-mirror-red {
+  position: relative;
+  background-color: rgba(200, 16, 46, 0.92);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  color: var(--vr-white);
+  font-weight: 600;
+  box-shadow:
+    inset 0 2px 0 0 rgba(255, 255, 255, 0.58),
+    inset 1px 0 0 0 rgba(255, 255, 255, 0.3),
+    inset 0 -2px 0 0 rgba(25, 25, 25, 0.35),
+    0 0 0 1px rgba(200, 16, 46, 0.75),
+    0 14px 28px -8px rgba(200, 16, 46, 0.45),
+    0 3px 8px rgba(25, 25, 25, 0.2);
+  transition: transform 140ms ease, background-color 140ms ease, box-shadow 140ms ease;
+}
+
+.glass-mirror-red:hover:not(:disabled) {
+  background-color: #b10e28;
+  transform: translateY(-1px);
+  box-shadow:
+    inset 0 2px 0 0 rgba(255, 255, 255, 0.7),
+    inset 1px 0 0 0 rgba(255, 255, 255, 0.35),
+    inset 0 -2px 0 0 rgba(25, 25, 25, 0.4),
+    0 0 0 1px rgba(200, 16, 46, 0.85),
+    0 18px 32px -8px rgba(200, 16, 46, 0.55),
+    0 4px 10px rgba(25, 25, 25, 0.24);
+}
+
+.glass-mirror-red:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.glass-mirror-red:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Placa sólida interior de alta legibilidad WCAG AA dentro de un marco de vidrio */
+.glass-data-plate {
+  background-color: var(--vr-white);
+  border: 1px solid rgba(25, 25, 25, 0.1);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 1);
+}
+
+.glass-data-plate-warm {
+  background-color: var(--vr-warm);
+  border: 1px solid rgba(25, 25, 25, 0.1);
+}
+
+/* Marco óptico para fotografías cinematográficas */
+.photo-lens-frame {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.72),
+    0 0 0 1px rgba(25, 25, 25, 0.14),
+    0 22px 44px -14px rgba(25, 25, 25, 0.26);
+}
+
+/* Botones secundarios con bisel óptico */
+.vr-btn-dark {
+  position: relative;
+  background-color: var(--vr-ink);
+  color: var(--vr-white);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  font-weight: 600;
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.28),
+    0 10px 22px -8px rgba(25, 25, 25, 0.35);
+  transition: transform 140ms ease, background-color 140ms ease;
+}
+
+.vr-btn-dark:hover:not(:disabled) {
+  background-color: #292929;
+  transform: translateY(-1px);
+}
+
+.vr-btn-secondary {
+  position: relative;
+  background-color: rgba(255, 255, 255, 0.88);
+  color: var(--vr-ink);
+  border: 1px solid rgba(25, 25, 25, 0.2);
+  font-weight: 600;
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.95),
+    0 4px 12px -4px rgba(25, 25, 25, 0.1);
+  transition: background-color 140ms ease, border-color 140ms ease, transform 140ms ease;
+}
+
+.vr-btn-secondary:hover:not(:disabled) {
+  background-color: var(--vr-sand);
+  border-color: var(--vr-ink);
+}
+
+/* Líneas topográficas minimalistas editoriales (sin ruido visual) */
+.topo-surface {
+  background-color: var(--vr-warm);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='480' height='320' viewBox='0 0 480 320' fill='none'%3E%3Cpath d='M-20 80 C80 40, 160 120, 260 72 C350 28, 420 96, 500 58' stroke='%23191919' stroke-opacity='0.055' stroke-width='1'/%3E%3Cpath d='M-20 148 C90 106, 175 185, 280 135 C375 90, 435 162, 500 128' stroke='%23191919' stroke-opacity='0.045' stroke-width='1'/%3E%3Cpath d='M-20 226 C70 185, 190 258, 300 206 C390 164, 445 228, 500 202' stroke='%23191919' stroke-opacity='0.04' stroke-width='1'/%3E%3Cpath d='M120 -10 C150 65, 210 110, 200 190 C192 254, 240 290, 280 330' stroke='%23191919' stroke-opacity='0.035' stroke-width='1'/%3E%3C/svg%3E");
+  background-size: 480px 320px;
+}
+
+/* Esfera óptica de cristal para VelayVoice y VelayAI (sin degradados) */
+.optical-orb {
+  position: relative;
+  border-radius: 9999px;
+  background-color: rgba(25, 25, 25, 0.72);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  border: 1.5px solid rgba(255, 255, 255, 0.75);
+  box-shadow:
+    inset 0 6px 14px rgba(255, 255, 255, 0.32),
+    inset 0 -8px 16px rgba(200, 16, 46, 0.55),
+    inset 2px 2px 0 rgba(255, 255, 255, 0.85),
+    0 0 0 3px rgba(255, 255, 255, 0.25),
+    0 18px 36px -6px rgba(25, 25, 25, 0.45);
+}
+
+.optical-orb::before {
+  content: '';
+  position: absolute;
+  top: 10%;
+  left: 18%;
+  width: 34%;
+  height: 16%;
+  border-radius: 9999px;
+  background-color: rgba(255, 255, 255, 0.82);
+  transform: rotate(-22deg);
+  pointer-events: none;
+}
+
+.optical-orb::after {
+  content: '';
+  position: absolute;
+  bottom: 12%;
+  right: 16%;
+  width: 24%;
+  height: 10%;
+  border-radius: 9999px;
+  background-color: rgba(200, 16, 46, 0.9);
+  box-shadow: 0 0 12px rgba(200, 16, 46, 0.8);
+  transform: rotate(-18deg);
+  pointer-events: none;
+}
+
+/* Ondas sonoras ópticas */
+@keyframes vr-wave {
+  0%,
+  100% {
+    transform: scaleY(0.35);
+    opacity: 0.55;
+  }
+  50% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+.vr-sound-bar {
+  animation: vr-wave 1.1s ease-in-out infinite;
+  transform-origin: center;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Respetar movimiento reducido y fallback sin backdrop-filter */
+@media (prefers-reduced-motion: reduce) {
+  .vr-sound-bar {
+    animation: none;
+  }
+  * {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@supports not ((backdrop-filter: blur(4px)) or (-webkit-backdrop-filter: blur(4px))) {
+  .glass-mirror-light,
+  .glass-mirror-paper {
+    background-color: rgba(255, 255, 255, 0.96);
+  }
+  .glass-mirror-smoked {
+    background-color: rgba(25, 25, 25, 0.94);
+  }
+}
